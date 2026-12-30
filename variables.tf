@@ -31,7 +31,7 @@ variable "superblocks_agent_environment" {
   default     = "*"
   description = <<EOF
     DEPRECATED! Use superblocks_agent_tags instead.
-    Use this varible to differentiate Superblocks Agent running environment.
+    This variable identifies the environment where the Prod AI agent runs.
     Valid values are "*", "staging" and "production"
   EOF
 }
@@ -55,13 +55,13 @@ variable "superblocks_agent_tags" {
 variable "superblocks_agent_port" {
   type        = number
   default     = "8080"
-  description = "The port number used by Superblocks Agent container instance"
+  description = "The port number used by Prod AI Agent container instance"
 }
 
 variable "superblocks_agent_image" {
   type        = string
   default     = "us-east1-docker.pkg.dev/superblocks-registry/superblocks/agent"
-  description = "The docker image used by Superblocks Agent container instance"
+  description = "The docker image used by Prod AI Agent container instance"
 }
 
 variable "superblocks_server_url" {
@@ -82,7 +82,7 @@ variable "superblocks_agent_data_domain" {
     condition     = contains(["app.superblocks.com", "eu.superblocks.com"], var.superblocks_agent_data_domain)
     error_message = "The data domain is invalid. Please use 'app.superblocks.com' or 'eu.superblocks.com'."
   }
-  description = "The domain name for the specific Superblocks region that hosts your data."
+  description = "The domain name for the specific Prod AI region that hosts your data."
 }
 
 variable "superblocks_grpc_msg_res_max" {
@@ -100,13 +100,13 @@ variable "superblocks_grpc_msg_req_max" {
 variable "superblocks_timeout" {
   type        = string
   default     = "10000000000"
-  description = "The maximum amount of time in milliseconds before a request is aborted. This applies for http requests against the Superblocks server and does not apply to the execution time limit of a workload."
+  description = "The maximum amount of time in milliseconds before a request is aborted. This applies for http requests against the Prod AI server and does not apply to the execution time limit of a workload."
 }
 
 variable "superblocks_log_level" {
   type        = string
   default     = "info"
-  description = "Logging level for the superblocks agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
+  description = "Logging level for the Prod AI agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
 }
 
 variable "superblocks_agent_handle_cors" {
@@ -118,7 +118,7 @@ variable "superblocks_agent_handle_cors" {
 variable "superblocks_additional_env_vars" {
   type        = map(any)
   default     = {}
-  description = "Additional environment variables to specify for the Superblocks Agent container."
+  description = "Additional environment variables to specify for the Prod AI Agent container."
 }
 
 #################################################################
@@ -137,7 +137,7 @@ variable "deploy_in_cloud_run" {
   type        = bool
   default     = true
   description = <<EOF
-    Whether to deploy Superblocks Agent to Google Cloud Run.
+    Whether to deploy Prod AI Agent to Google Cloud Run.
     Currently, this is the only option to deploy On-Premise Agent in GCP.
     We will support other deployment options in the future.
   EOF

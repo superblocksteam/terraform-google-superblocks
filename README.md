@@ -2,11 +2,11 @@
   <img src="https://raw.githubusercontent.com/superblocksteam/terraform-google-superblocks/main/assets/logo.png" style="height:60px"/>
 </h1>
 
-<h1 align="center">Superblocks Terraform Module - Google</h1>
+<h1 align="center">Prod AI Terraform Module - Google</h1>
 
 <br/>
 
-This document contains configuration and deployment details for deploying the Superblocks agent to Google Cloud.
+This document contains configuration and deployment details for deploying the Prod AI agent to Google Cloud.
 
 ## Deploy with Terraform
 
@@ -22,11 +22,13 @@ brew install hashicorp/tap/terraform
 Terraform officially supports `MacOS|Windows|Linux|FreeBSD|OpenBSD|Solaris`
 Check out this https://developer.hashicorp.com/terraform/downloads for more details
 
-### Deploy Superblocks On-Premise-Agent
+<a name="deploy-superblocks-on-premise-agent"></a>
+
+### Deploy Prod AI On-Premise-Agent
 
 #### Create your Terraform file
 
-To get started, you'll need a `superblocks_agent_key`. To generate an agent key, go to the [Superblocks On-Premise Agent Setup Wizard](https://app.superblocks.com/opas)
+To get started, you'll need a `superblocks_agent_key`. To generate an agent key, go to the [Prod AI On-Premise Agent Setup Wizard](https://app.superblocks.com/opas)
 
 ```terraform
 module "terraform_google_superblocks" {
@@ -38,7 +40,7 @@ module "terraform_google_superblocks" {
 
   superblocks_agent_key = "[YOUR_AGENT_KEY]"
 
-  # Subdomain & domain in your Superblocks agent host url, for example superblocks.example.com
+  # Subdomain & domain in your Prod AI agent host url, for example superblocks.example.com
   sudomain = "[YOUR_SUBDOMAIN]"
   domain   = "[YOUR_DOMAIN]"
 
@@ -132,7 +134,7 @@ variable "superblocks_agent_tags" {
 variable "superblocks_agent_image" {
   type        = string
   default     = "us-east1-docker.pkg.dev/superblocks-registry/superblocks/agent"
-  description = "The docker image used by Superblocks Agent container instance"
+  description = "The docker image used by Prod AI Agent container instance"
 }
 
 variable "container_cpu_throttling" {
@@ -162,13 +164,13 @@ variable "superblocks_grpc_msg_req_max" {
 variable "superblocks_timeout" {
   type        = string
   default     = "10000000000"
-  description = "The maximum amount of time in milliseconds before a request is aborted. This applies for http requests against the Superblocks server and does not apply to the execution time limit of a workload."
+  description = "The maximum amount of time in milliseconds before a request is aborted. This applies for http requests against the Prod AI server and does not apply to the execution time limit of a workload."
 }
 
 variable "superblocks_log_level" {
   type        = string
   default     = "info"
-  description = "Logging level for the superblocks agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
+  description = "Logging level for the Prod AI agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
 }
 
 variable "superblocks_agent_handle_cors" {
@@ -181,6 +183,6 @@ variable "superblocks_additional_env_vars" {
   type       = map(string)
   default    = {}
   sensitive  = true
-  description = "Additional environment variables to specify for the Superblocks Agent container."
+  description = "Additional environment variables to specify for the Prod AI Agent container."
 }
 ```
