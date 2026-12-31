@@ -64,7 +64,7 @@ module "cloud_run" {
   container_max_capacity    = "5"
 }
 
-# Once Superblocks Agent is deployed to Cloud Run, create the DNS record manually.
+# Once Prod AI Agent is deployed to Cloud Run, create the DNS record manually.
 # Go to "Cloud Run -> Manage Custom Domains -> Add Mappings"
 #   follow the instructions to
 #   1. verify your domain
